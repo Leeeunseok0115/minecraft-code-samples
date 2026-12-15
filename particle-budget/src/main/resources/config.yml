@@ -1,0 +1,15 @@
+enabled: true
+
+# 이 거리(블록) 안은 예산이 남는 한 다 보낸다
+near-radius: 10
+# 이 거리 밖은 far-keep 비율을 쓴다
+far-radius: 24
+# 예산 중 가까운 파티클만 쓸 수 있는 몫
+near-reserve: 0.4
+
+# 한 사람이 50ms 동안 받을 수 있는 파티클 수
+per-tick: {all: 400, reduced: 250, minimal: 120}
+# near ~ far 사이에서 보낼 비율
+mid-keep: {all: 1.0, reduced: 0.5, minimal: 0.15}
+# far 밖에서 보낼 비율
+far-keep: {all: 0.5, reduced: 0.2, minimal: 0.0}

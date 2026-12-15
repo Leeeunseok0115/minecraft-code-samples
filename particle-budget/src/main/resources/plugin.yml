@@ -1,0 +1,15 @@
+name: ParticleBudget
+version: 1.0.0
+main: dev.leeeunseok.particlebudget.ParticleBudgetPlugin
+depend: [ProtocolLib]
+commands:
+  particlebudget:
+    description: 파티클 예산 통계와 설정 다시 읽기
+    usage: /<command> [stats|reload]
+    permission: particlebudget.admin
+  particles:
+    description: 내 화면의 파티클 양
+    usage: /<command> <all|reduced|minimal>
+permissions:
+  particlebudget.admin:
+    default: op

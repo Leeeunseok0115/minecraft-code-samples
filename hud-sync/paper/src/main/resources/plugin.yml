@@ -1,0 +1,4 @@
+name: HudSync
+version: 1.0.0
+main: dev.leeeunseok.hudsync.HudSyncPlugin
+api-version: '26.1'

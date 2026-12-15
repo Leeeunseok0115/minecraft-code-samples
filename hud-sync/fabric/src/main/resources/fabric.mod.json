@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "hudsync",
+  "version": "1.0.0",
+  "name": "HudSync",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.leeeunseok.hudsync.client.HudSyncClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

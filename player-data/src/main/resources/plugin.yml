@@ -1,0 +1,4 @@
+name: PlayerData
+version: 1.0.0
+main: dev.leeeunseok.playerdata.PlayerDataPlugin
+api-version: '1.20'
