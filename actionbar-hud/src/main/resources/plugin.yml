@@ -1,0 +1,4 @@
+name: ActionbarHud
+version: 1.0.0
+main: dev.leeeunseok.actionbarhud.ActionbarHudPlugin
+api-version: '1.20.6'

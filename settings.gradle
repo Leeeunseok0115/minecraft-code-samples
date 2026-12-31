@@ -8,4 +8,4 @@ pluginManagement {
 
 rootProject.name = 'minecraft-code-samples'
 
-include 'player-data', 'particle-budget', 'hud-sync:paper', 'hud-sync:fabric'
+include 'player-data', 'skill-script', 'actionbar-hud', 'particle-budget', 'hud-sync:paper', 'hud-sync:fabric'

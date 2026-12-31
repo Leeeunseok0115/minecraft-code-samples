@@ -6,6 +6,8 @@
 | 폴더 | 내용 | 환경 |
 |---|---|---|
 | [`player-data`](player-data) | 플레이어 데이터 비동기 저장 (SQLite / MySQL) | Paper 1.20.6+, Java 21 |
+| [`skill-script`](skill-script) | RPG 키트의 스킬 문법과 계산식 해석기 | Java 21 |
+| [`actionbar-hud`](actionbar-hud) | 모드 없이 리소스팩만으로 그리는 HUD | Paper 1.20.6 ~ 1.21.1, Java 21 |
 | [`particle-budget`](particle-budget) | 파티클 패킷 제한 | Spigot 1.12.2, ProtocolLib, Java 8 |
 | [`hud-sync`](hud-sync) | 서버 값을 클라이언트 HUD 로 표시 | Paper + Fabric 26.1.2, Java 25 |
 
@@ -18,6 +20,31 @@ DB 작업은 전용 스레드 하나에서 순서대로 처리합니다. 나가�
 - 커넥션이 하나라 처리량에는 한계가 있습니다. 여러 서버가 같은 DB 를 쓰려면 서버 간 잠금이 따로 필요합니다.
 
 먼저 볼 파일: [`ProfileManager`](player-data/src/main/java/dev/leeeunseok/playerdata/ProfileManager.java), [`ProfileManagerTest`](player-data/src/test/java/dev/leeeunseok/playerdata/ProfileManagerTest.java)
+
+## skill-script
+
+RPG 키트는 스탯, 레벨, 직업, 스킬, HUD 를 묶은 Paper 플러그인입니다. 전체 코드는 비공개이고, 스킬 설정을 읽는 부분만 옮겼습니다. 스킬 한 줄은 이렇게 씁니다.
+
+```
+damage{amount="{stat.attack} * 1.5 + {skill.level} * 4"} @cone{angle=60; r=5} ?health{below=50}
+```
+
+- 계산식은 스킬을 읽을 때 한 번만 해석하고, 시전할 때는 만들어 둔 트리만 계산합니다.
+- 잘못 쓴 줄은 몇 번째 글자가 문제인지 알려 줍니다.
+- 효과를 실행하는 코드는 들어 있지 않습니다.
+
+먼저 볼 파일: [`Formula`](skill-script/src/main/java/dev/leeeunseok/skillscript/Formula.java), [`LineParser`](skill-script/src/main/java/dev/leeeunseok/skillscript/LineParser.java), [`LineParserTest`](skill-script/src/test/java/dev/leeeunseok/skillscript/LineParserTest.java)
+
+## actionbar-hud
+
+RPG 키트의 HUD 를 체력과 배고픔 바만 남겨 줄인 것입니다. 그림을 글꼴의 글자로 넣고 액션바로 보내서, 플레이어가 모드를 깔지 않아도 됩니다.
+
+- 한 줄의 전체 폭을 0 으로 맞춰서 숫자 자릿수가 바뀌어도 바가 움직이지 않습니다.
+- 값이 바뀔 때만 보내고, 그대로면 액션바가 흐려지기 전에 다시 보냅니다.
+- 팩을 받은 사람에게만 보냅니다. 팩은 플러그인이 만들지만 올릴 곳은 따로 있어야 합니다.
+- 액션바를 쓰는 다른 플러그인과는 같이 쓸 수 없습니다.
+
+먼저 볼 파일: [`HudFont`](actionbar-hud/src/main/java/dev/leeeunseok/actionbarhud/HudFont.java), [`HudLine`](actionbar-hud/src/main/java/dev/leeeunseok/actionbarhud/HudLine.java), [`HudLineTest`](actionbar-hud/src/test/java/dev/leeeunseok/actionbarhud/HudLineTest.java)
 
 ## particle-budget
 
